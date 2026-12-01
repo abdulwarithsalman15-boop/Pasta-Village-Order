@@ -148,6 +148,7 @@
     border-bottom: 1px solid var(--border);
   }
   .dish-row:last-child { border-bottom: none; }
+  .dish-group { font-weight: 600; font-size: 0.85rem; color: var(--muted); margin: 14px 0 2px; }
   .dish-name { font-weight: 500; font-size: 0.92rem; }
   .dish-name .price-tag, .dish-name .dish-desc { display: block; }
   .dish-desc { font-size: 0.8rem; color: var(--muted); font-weight: 400; }
@@ -367,28 +368,54 @@
         <label>Choose your combo <span class="req">*</span></label>
         <div class="hint" style="margin-bottom:8px;">Every plate comes with free delivery. Tap + to add plates.</div>
         <!-- If you change a combo name or price here, change it in apps-script.gs too (DISHES). -->
+        <div class="dish-group">🍗 Chicken Stir-fry Spag</div>
         <div class="dish-row">
-          <span class="dish-name">Stir-fry Spag + Plantain + Egg <span class="price-tag">₦1,800</span></span>
+          <span class="dish-name">Chicken Stir-fry Spag + Plantain + Egg <span class="price-tag">₦1,800</span></span>
           <div class="qty-row">
-            <button type="button" class="qty-btn" data-dish="egg" data-step="-1" aria-label="One less Stir-fry Spag + Plantain + Egg">−</button>
-            <input type="number" class="dish-qty" data-id="egg" data-name="Stir-fry Spag + Plantain + Egg" data-price="1800" value="0" min="0" max="20" readonly aria-label="Stir-fry Spag + Plantain + Egg plates">
-            <button type="button" class="qty-btn" data-dish="egg" data-step="1" aria-label="One more Stir-fry Spag + Plantain + Egg">+</button>
+            <button type="button" class="qty-btn" data-dish="chicken_egg" data-step="-1" aria-label="One less Chicken Stir-fry Spag + Plantain + Egg">−</button>
+            <input type="number" class="dish-qty" data-id="chicken_egg" data-name="Chicken Stir-fry Spag + Plantain + Egg" data-price="1800" value="0" min="0" max="20" readonly aria-label="Chicken Stir-fry Spag + Plantain + Egg plates">
+            <button type="button" class="qty-btn" data-dish="chicken_egg" data-step="1" aria-label="One more Chicken Stir-fry Spag + Plantain + Egg">+</button>
           </div>
         </div>
         <div class="dish-row">
-          <span class="dish-name">Stir-fry Spag + Plantain + Beef <span class="price-tag">₦2,000</span></span>
+          <span class="dish-name">Chicken Stir-fry Spag + Plantain + Beef <span class="price-tag">₦2,000</span></span>
           <div class="qty-row">
-            <button type="button" class="qty-btn" data-dish="beef" data-step="-1" aria-label="One less Stir-fry Spag + Plantain + Beef">−</button>
-            <input type="number" class="dish-qty" data-id="beef" data-name="Stir-fry Spag + Plantain + Beef" data-price="2000" value="0" min="0" max="20" readonly aria-label="Stir-fry Spag + Plantain + Beef plates">
-            <button type="button" class="qty-btn" data-dish="beef" data-step="1" aria-label="One more Stir-fry Spag + Plantain + Beef">+</button>
+            <button type="button" class="qty-btn" data-dish="chicken_beef" data-step="-1" aria-label="One less Chicken Stir-fry Spag + Plantain + Beef">−</button>
+            <input type="number" class="dish-qty" data-id="chicken_beef" data-name="Chicken Stir-fry Spag + Plantain + Beef" data-price="2000" value="0" min="0" max="20" readonly aria-label="Chicken Stir-fry Spag + Plantain + Beef plates">
+            <button type="button" class="qty-btn" data-dish="chicken_beef" data-step="1" aria-label="One more Chicken Stir-fry Spag + Plantain + Beef">+</button>
           </div>
         </div>
         <div class="dish-row">
-          <span class="dish-name">Stir-fry Spag + Plantain + Chicken <span class="price-tag">₦2,000</span></span>
+          <span class="dish-name">Chicken Stir-fry Spag + Plantain + Chicken <span class="price-tag">₦2,000</span></span>
           <div class="qty-row">
-            <button type="button" class="qty-btn" data-dish="chicken" data-step="-1" aria-label="One less Stir-fry Spag + Plantain + Chicken">−</button>
-            <input type="number" class="dish-qty" data-id="chicken" data-name="Stir-fry Spag + Plantain + Chicken" data-price="2000" value="0" min="0" max="20" readonly aria-label="Stir-fry Spag + Plantain + Chicken plates">
-            <button type="button" class="qty-btn" data-dish="chicken" data-step="1" aria-label="One more Stir-fry Spag + Plantain + Chicken">+</button>
+            <button type="button" class="qty-btn" data-dish="chicken_chicken" data-step="-1" aria-label="One less Chicken Stir-fry Spag + Plantain + Chicken">−</button>
+            <input type="number" class="dish-qty" data-id="chicken_chicken" data-name="Chicken Stir-fry Spag + Plantain + Chicken" data-price="2000" value="0" min="0" max="20" readonly aria-label="Chicken Stir-fry Spag + Plantain + Chicken plates">
+            <button type="button" class="qty-btn" data-dish="chicken_chicken" data-step="1" aria-label="One more Chicken Stir-fry Spag + Plantain + Chicken">+</button>
+          </div>
+        </div>
+        <div class="dish-group">🥩 Beef Stir-fry Spag</div>
+        <div class="dish-row">
+          <span class="dish-name">Beef Stir-fry Spag + Plantain + Egg <span class="price-tag">₦1,800</span></span>
+          <div class="qty-row">
+            <button type="button" class="qty-btn" data-dish="beef_egg" data-step="-1" aria-label="One less Beef Stir-fry Spag + Plantain + Egg">−</button>
+            <input type="number" class="dish-qty" data-id="beef_egg" data-name="Beef Stir-fry Spag + Plantain + Egg" data-price="1800" value="0" min="0" max="20" readonly aria-label="Beef Stir-fry Spag + Plantain + Egg plates">
+            <button type="button" class="qty-btn" data-dish="beef_egg" data-step="1" aria-label="One more Beef Stir-fry Spag + Plantain + Egg">+</button>
+          </div>
+        </div>
+        <div class="dish-row">
+          <span class="dish-name">Beef Stir-fry Spag + Plantain + Beef <span class="price-tag">₦2,000</span></span>
+          <div class="qty-row">
+            <button type="button" class="qty-btn" data-dish="beef_beef" data-step="-1" aria-label="One less Beef Stir-fry Spag + Plantain + Beef">−</button>
+            <input type="number" class="dish-qty" data-id="beef_beef" data-name="Beef Stir-fry Spag + Plantain + Beef" data-price="2000" value="0" min="0" max="20" readonly aria-label="Beef Stir-fry Spag + Plantain + Beef plates">
+            <button type="button" class="qty-btn" data-dish="beef_beef" data-step="1" aria-label="One more Beef Stir-fry Spag + Plantain + Beef">+</button>
+          </div>
+        </div>
+        <div class="dish-row">
+          <span class="dish-name">Beef Stir-fry Spag + Plantain + Chicken <span class="price-tag">₦2,000</span></span>
+          <div class="qty-row">
+            <button type="button" class="qty-btn" data-dish="beef_chicken" data-step="-1" aria-label="One less Beef Stir-fry Spag + Plantain + Chicken">−</button>
+            <input type="number" class="dish-qty" data-id="beef_chicken" data-name="Beef Stir-fry Spag + Plantain + Chicken" data-price="2000" value="0" min="0" max="20" readonly aria-label="Beef Stir-fry Spag + Plantain + Chicken plates">
+            <button type="button" class="qty-btn" data-dish="beef_chicken" data-step="1" aria-label="One more Beef Stir-fry Spag + Plantain + Chicken">+</button>
           </div>
         </div>
       </div>
