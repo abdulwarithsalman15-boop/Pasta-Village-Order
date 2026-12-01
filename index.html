@@ -287,13 +287,13 @@
         <input type="radio" name="locType" id="locHostel" value="hostel" checked>
         <label for="locHostel">Inside school (hostel)</label>
       </div>
-      <!-- Outside-school delivery is switched off for now. To turn it back on: remove "disabled" and the
-           "unavailable" class below, and set OUTSIDE_SCHOOL_ENABLED = true in apps-script.gs. -->
-      <div class="radio-row unavailable">
-        <input type="radio" name="locType" id="locOutside" value="outside" disabled>
-        <label for="locOutside">Outside school <span class="price-tag">Coming soon</span></label>
+      <!-- To switch OffK delivery off again: add "disabled" to the radio below and the "unavailable" class to
+           its row, and set OUTSIDE_SCHOOL_ENABLED = false in apps-script.gs. -->
+      <div class="radio-row">
+        <input type="radio" name="locType" id="locOutside" value="outside">
+        <label for="locOutside">OffK (off campus) <span class="price-tag">Free delivery for now</span></label>
       </div>
-      <div class="hint" style="margin-top:6px;">We're delivering to school hostels only for now — delivery outside school is coming soon!</div>
+      <div class="hint" style="margin-top:6px;">🎉 Delivery is free inside school and to OffK — for now!</div>
 
       <div id="hostelFields" style="margin-top:14px;">
         <div class="field">
@@ -324,11 +324,13 @@
       </div>
 
       <div id="outsideFields" class="hidden" style="margin-top:14px;">
-        <button type="button" id="locBtn">📍 Use my current location</button>
+        <div class="hint" style="margin-bottom:10px;">Tell us exactly where you are in OffK. Share your location
+          <strong>or</strong> type it — doing both helps our rider find you fastest.</div>
+        <button type="button" id="locBtn">📍 Share my current location</button>
         <div id="locStatus"></div>
         <div class="field" style="margin-top:12px;">
-          <label for="address">Or type your address</label>
-          <textarea id="address" placeholder="Street, landmark, area..."></textarea>
+          <label for="address">Where exactly are you in OffK?</label>
+          <textarea id="address" placeholder="Area, street, lodge/house name, landmark, house colour…"></textarea>
         </div>
       </div>
     </div>
@@ -362,67 +364,44 @@
     <div class="card">
       <h2>Your Order</h2>
       <div class="field">
-        <label>Choose your spag <span class="req">*</span></label>
-        <div class="hint" style="margin-bottom:8px;">₦2,490 a plate — comes with free plantain and free delivery.</div>
-        <!-- If you change a dish name or price here, change it in apps-script.gs too (DISHES). -->
+        <label>Choose your combo <span class="req">*</span></label>
+        <div class="hint" style="margin-bottom:8px;">Every plate comes with free delivery. Tap + to add plates.</div>
+        <!-- If you change a combo name or price here, change it in apps-script.gs too (DISHES). -->
         <div class="dish-row">
-          <span class="dish-name">Chicken Stir-fry Spag <span class="dish-desc">With chunks of chicken</span> <span class="price-tag">₦2,490</span></span>
+          <span class="dish-name">Stir-fry Spag + Plantain + Egg <span class="price-tag">₦1,800</span></span>
           <div class="qty-row">
-            <button type="button" class="qty-btn" data-dish="chicken" data-step="-1" aria-label="One less Chicken Stir-fry Spag">−</button>
-            <input type="number" class="dish-qty" id="qtyChicken" data-id="chicken" data-name="Chicken Stir-fry Spag" data-price="2490" value="1" min="0" max="20" readonly aria-label="Chicken Stir-fry Spag plates">
-            <button type="button" class="qty-btn" data-dish="chicken" data-step="1" aria-label="One more Chicken Stir-fry Spag">+</button>
+            <button type="button" class="qty-btn" data-dish="egg" data-step="-1" aria-label="One less Stir-fry Spag + Plantain + Egg">−</button>
+            <input type="number" class="dish-qty" data-id="egg" data-name="Stir-fry Spag + Plantain + Egg" data-price="1800" value="0" min="0" max="20" readonly aria-label="Stir-fry Spag + Plantain + Egg plates">
+            <button type="button" class="qty-btn" data-dish="egg" data-step="1" aria-label="One more Stir-fry Spag + Plantain + Egg">+</button>
           </div>
         </div>
         <div class="dish-row">
-          <span class="dish-name">Beef Stir-fry Spag <span class="dish-desc">With beef slices</span> <span class="price-tag">₦2,490</span></span>
+          <span class="dish-name">Stir-fry Spag + Plantain + Beef <span class="price-tag">₦2,000</span></span>
           <div class="qty-row">
-            <button type="button" class="qty-btn" data-dish="beef" data-step="-1" aria-label="One less Beef Stir-fry Spag">−</button>
-            <input type="number" class="dish-qty" id="qtyBeef" data-id="beef" data-name="Beef Stir-fry Spag" data-price="2490" value="0" min="0" max="20" readonly aria-label="Beef Stir-fry Spag plates">
-            <button type="button" class="qty-btn" data-dish="beef" data-step="1" aria-label="One more Beef Stir-fry Spag">+</button>
+            <button type="button" class="qty-btn" data-dish="beef" data-step="-1" aria-label="One less Stir-fry Spag + Plantain + Beef">−</button>
+            <input type="number" class="dish-qty" data-id="beef" data-name="Stir-fry Spag + Plantain + Beef" data-price="2000" value="0" min="0" max="20" readonly aria-label="Stir-fry Spag + Plantain + Beef plates">
+            <button type="button" class="qty-btn" data-dish="beef" data-step="1" aria-label="One more Stir-fry Spag + Plantain + Beef">+</button>
           </div>
         </div>
-      </div>
-
-      <div class="field">
-        <label>Free Gift (included)</label>
-        <div class="check-row">
-          <input type="checkbox" class="gift" id="giftPlantain" data-id="plantain" checked>
-          <label for="giftPlantain">Plantain <span class="price-tag">Free</span></label>
-        </div>
-        <div class="hint">Untick if you don't want plantain.</div>
-      </div>
-
-      <div class="field">
-        <label>Extras (per plate)</label>
-        <!-- If you change a price here, change it in apps-script.gs too (EXTRAS) — that one is what customers are charged.
-             To make an item unavailable: add "disabled" to its checkbox and set available:false in apps-script.gs. -->
-        <div class="check-row">
-          <input type="checkbox" class="extra" id="extraEgg" data-id="egg" data-price="300">
-          <label for="extraEgg">Egg <span class="price-tag">+₦300</span></label>
-        </div>
-        <div class="check-row">
-          <input type="checkbox" class="extra" id="extraBeef" data-id="beef" data-price="500">
-          <label for="extraBeef">Sumptuous Beef <span class="price-tag">+₦500</span></label>
-        </div>
-        <div class="check-row">
-          <input type="checkbox" class="extra" id="extraChicken" data-id="chicken" data-price="1000">
-          <label for="extraChicken">Exotic Chicken <span class="price-tag">+₦1,000</span></label>
-        </div>
-        <div class="check-row unavailable">
-          <input type="checkbox" class="extra" id="extraTurkey" data-id="turkey" data-price="1500" disabled>
-          <label for="extraTurkey">Holy Turkey <span class="price-tag"><span class="strike">₦1,500</span> Unavailable</span></label>
+        <div class="dish-row">
+          <span class="dish-name">Stir-fry Spag + Plantain + Chicken <span class="price-tag">₦2,000</span></span>
+          <div class="qty-row">
+            <button type="button" class="qty-btn" data-dish="chicken" data-step="-1" aria-label="One less Stir-fry Spag + Plantain + Chicken">−</button>
+            <input type="number" class="dish-qty" data-id="chicken" data-name="Stir-fry Spag + Plantain + Chicken" data-price="2000" value="0" min="0" max="20" readonly aria-label="Stir-fry Spag + Plantain + Chicken plates">
+            <button type="button" class="qty-btn" data-dish="chicken" data-step="1" aria-label="One more Stir-fry Spag + Plantain + Chicken">+</button>
+          </div>
         </div>
       </div>
     </div>
 
     <div class="card">
       <h2>Order Summary</h2>
-      <div id="summaryItems"><div class="summary-row"><span>1 × Chicken Stir-fry Spag</span><span>₦2,490</span></div></div>
+      <div id="summaryItems"><div class="summary-row"><span>No plates selected yet</span><span>—</span></div></div>
       <div class="summary-row"><span>Delivery</span><span><span class="strike">₦500</span><span class="free-tag">FREE</span></span></div>
-      <div class="summary-row total"><span>Total to Pay</span><span id="totalDisplay">₦2,490</span></div>
+      <div class="summary-row total"><span>Total to Pay</span><span id="totalDisplay">₦0</span></div>
     </div>
 
-    <button type="submit" class="btn" id="submitBtn">Pay ₦2,490</button>
+    <button type="submit" class="btn" id="submitBtn" disabled>Choose your combo</button>
     <div class="secure-note">🔒 Secure payment by Paystack — card, bank transfer or USSD</div>
     <div class="error" id="formError" role="alert"></div>
   </form>
@@ -495,8 +474,6 @@
 
   const $ = id => document.getElementById(id);
   const dishInputs = document.querySelectorAll('.dish-qty');
-  const extraChecks = document.querySelectorAll('.extra');
-  const giftChecks = document.querySelectorAll('.gift');
 
   function currency(n) {
     return '₦' + Number(n).toLocaleString('en-NG');
@@ -550,16 +527,9 @@
       total += cost;
       box.append(summaryRow(n + ' × ' + i.dataset.name, currency(cost)));
     });
-    extraChecks.forEach(c => {
-      if (!c.checked || c.disabled || !plates) return;
-      const cost = plates * parseInt(c.dataset.price, 10);
-      total += cost;
-      const label = c.parentElement.querySelector('label').firstChild.textContent.trim();
-      box.append(summaryRow(label + ' × ' + plates, currency(cost)));
-    });
     if (!plates) box.append(summaryRow('No plates selected yet', '—'));
     $('totalDisplay').textContent = currency(total);
-    $('submitBtn').textContent = plates ? 'Pay ' + currency(total) : 'Choose your spag';
+    $('submitBtn').textContent = plates ? 'Pay ' + currency(total) : 'Choose your combo';
     $('submitBtn').disabled = !plates;
     return total;
   }
@@ -572,7 +542,6 @@
     input.value = Math.max(0, current + step);
     recalc();
   }));
-  extraChecks.forEach(c => c.addEventListener('change', recalc));
   recalc();
 
   // ---- Location ----
@@ -772,10 +741,10 @@
     if (!phoneCalls && !phoneWa) return showFormError('Please tick whether your phone number is for calls, WhatsApp, or both.');
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return showFormError('Please enter a valid email address.');
     if (isHostel && !hostel) return showFormError('Please choose your hostel.');
-    if (!isHostel && !capturedCoords && !address) return showFormError('Please share your location or type your address.');
+    if (!isHostel && !capturedCoords && !address) return showFormError('Please share your location or type where exactly you are in OffK.');
     if (!$('deliveryDate').value) return showFormError('Please choose your delivery day (Thursday or Friday).');
     if (!$('deliveryTime').value) return showFormError('Please choose what time you want your order delivered.');
-    if (!plateCount()) return showFormError('Please choose at least one plate of spag.');
+    if (!plateCount()) return showFormError('Please choose at least one combo.');
 
     const dishes = {};
     dishInputs.forEach(i => { const n = parseInt(i.value, 10) || 0; if (n) dishes[i.dataset.id] = n; });
@@ -791,8 +760,6 @@
       dishes,
       deliveryDate: $('deliveryDate').value,
       deliveryTime: $('deliveryTime').value,
-      extras: [...extraChecks].filter(c => c.checked && !c.disabled).map(c => c.dataset.id),
-      declinedGifts: [...giftChecks].filter(c => !c.checked).map(c => c.dataset.id),
       returnUrl: location.origin + location.pathname,
       visitorId
     };
