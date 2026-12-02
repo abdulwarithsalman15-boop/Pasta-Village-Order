@@ -318,10 +318,6 @@
             <option>Adeniyi</option>
           </select>
         </div>
-        <div class="field">
-          <label for="room">Room Number <span style="font-weight:400;color:var(--muted);">(optional)</span></label>
-          <input type="text" id="room">
-        </div>
       </div>
 
       <div id="outsideFields" class="hidden" style="margin-top:14px;">
@@ -370,6 +366,14 @@
         <!-- If you change a combo name or price here, change it in apps-script.gs too (DISHES). -->
         <div class="dish-group">🍗 Chicken Stir-fry Spag</div>
         <div class="dish-row">
+          <span class="dish-name">Chicken Stir-fry Spag + Plantain <span class="price-tag">₦1,500</span></span>
+          <div class="qty-row">
+            <button type="button" class="qty-btn" data-dish="chicken_plain" data-step="-1" aria-label="One less Chicken Stir-fry Spag + Plantain">−</button>
+            <input type="number" class="dish-qty" data-id="chicken_plain" data-name="Chicken Stir-fry Spag + Plantain" data-price="1500" value="0" min="0" max="20" readonly aria-label="Chicken Stir-fry Spag + Plantain plates">
+            <button type="button" class="qty-btn" data-dish="chicken_plain" data-step="1" aria-label="One more Chicken Stir-fry Spag + Plantain">+</button>
+          </div>
+        </div>
+        <div class="dish-row">
           <span class="dish-name">Chicken Stir-fry Spag + Plantain + Egg <span class="price-tag">₦1,800</span></span>
           <div class="qty-row">
             <button type="button" class="qty-btn" data-dish="chicken_egg" data-step="-1" aria-label="One less Chicken Stir-fry Spag + Plantain + Egg">−</button>
@@ -394,6 +398,14 @@
           </div>
         </div>
         <div class="dish-group">🥩 Beef Stir-fry Spag</div>
+        <div class="dish-row">
+          <span class="dish-name">Beef Stir-fry Spag + Plantain <span class="price-tag">₦1,500</span></span>
+          <div class="qty-row">
+            <button type="button" class="qty-btn" data-dish="beef_plain" data-step="-1" aria-label="One less Beef Stir-fry Spag + Plantain">−</button>
+            <input type="number" class="dish-qty" data-id="beef_plain" data-name="Beef Stir-fry Spag + Plantain" data-price="1500" value="0" min="0" max="20" readonly aria-label="Beef Stir-fry Spag + Plantain plates">
+            <button type="button" class="qty-btn" data-dish="beef_plain" data-step="1" aria-label="One more Beef Stir-fry Spag + Plantain">+</button>
+          </div>
+        </div>
         <div class="dish-row">
           <span class="dish-name">Beef Stir-fry Spag + Plantain + Egg <span class="price-tag">₦1,800</span></span>
           <div class="qty-row">
@@ -604,7 +616,7 @@
   // ---- Remember the customer's details on this phone for next time ----
   // Stored only in this browser on the customer's own device; never sent anywhere else.
   const SAVED_KEY = 'pastaVillageDetails';
-  const SAVED_FIELDS = ['name', 'phone', 'email', 'hostel', 'room', 'address'];
+  const SAVED_FIELDS = ['name', 'phone', 'email', 'hostel', 'address'];
   const SAVED_TICKS = ['phoneCalls', 'phoneWa'];
 
   function saveDetails() {
@@ -760,7 +772,6 @@
     const email = $('email').value.trim();
     const isHostel = locHostel.checked;
     const hostel = $('hostel').value.trim();
-    const room = $('room').value.trim();
     const address = $('address').value.trim();
 
     if (!name) return showFormError('Please fill in your name.');
@@ -781,7 +792,6 @@
       name, phone, phoneCalls, phoneWa, email,
       locationType: isHostel ? 'Hostel' : 'Outside',
       hostel: isHostel ? hostel : '',
-      room: isHostel ? room : '',
       address: isHostel ? '' : address,
       gps: (!isHostel && capturedCoords) ? (capturedCoords.lat + ',' + capturedCoords.lng) : '',
       dishes,
